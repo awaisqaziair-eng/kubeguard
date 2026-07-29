@@ -1,0 +1,79 @@
+[build-system]
+requires = ["hatchling>=1.31.0,<2.0.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kubeguard-api"
+version = "0.1.0"
+description = "Backend API for the KubeGuard Kubernetes security assessment platform."
+requires-python = ">=3.12,<4.0"
+dependencies = [
+    "fastapi>=0.140.0,<0.141.0",
+    "pydantic>=2.12.0,<3.0.0",
+    "pydantic-settings>=2.14.0,<3.0.0",
+    "uvicorn[standard]>=0.51.0,<0.52.0",
+]
+
+[project.optional-dependencies]
+development = [
+    "httpx>=0.28.1,<0.29.0",
+    "mypy>=2.3.0,<3.0.0",
+    "pytest>=9.1.1,<10.0.0",
+    "pytest-cov>=7.1.0,<8.0.0",
+    "ruff>=0.16.0,<0.17.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kubeguard"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src"]
+
+[tool.ruff.lint]
+select = [
+    "ANN",
+    "ASYNC",
+    "B",
+    "D",
+    "E",
+    "F",
+    "I",
+    "S",
+    "SIM",
+    "UP",
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["D", "S101"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "src"
+packages = ["kubeguard"]
+warn_unreachable = true
+
+[tool.pytest.ini_options]
+minversion = "9.0"
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = [
+    "--strict-config",
+    "--strict-markers",
+    "--cov=kubeguard",
+    "--cov-report=term-missing",
+    "--cov-fail-under=90",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["kubeguard"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
